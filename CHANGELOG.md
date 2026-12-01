@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.7](https://github.com/alrayyes/service-not-ready/compare/v0.4.6...v0.4.7) (2026-12-01)
+
+
+### Bug Fixes
+
+* bump caddy from `d8542f4` to `003a978` ([#100](https://github.com/alrayyes/service-not-ready/issues/100)) ([c10b2a7](https://github.com/alrayyes/service-not-ready/commit/c10b2a7dff05ab8fd8a4c39261b16413ebf00d09))
+
 ## [0.4.6](https://github.com/alrayyes/service-not-ready/compare/v0.4.5...v0.4.6) (2026-10-16)
 
 
