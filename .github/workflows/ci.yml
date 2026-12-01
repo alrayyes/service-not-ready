@@ -46,6 +46,9 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.event.pull_request.base.sha }}
+        # bash adds pipefail: under the default shell a failed diff or grouping
+        # script is swallowed by the pipe, and every gated job is skipped.
+        shell: bash
         run: |
           if [ "${EVENT}" = pull_request ]; then
             git diff --name-only "${BASE}...HEAD" | bun ci/changed-groups.ts >> "$GITHUB_OUTPUT"
