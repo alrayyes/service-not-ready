@@ -60,7 +60,7 @@ The three read every Markdown file except `CHANGELOG.md` (generated) and the too
 
 ## Prose style
 
-`scripts/lint-prose.sh` runs [Vale](https://vale.sh) over `README.md`, `CONTRIBUTING.md` and `SECURITY.md`, from the official `jdkato/vale` image when `vale` isn't installed (it needs Docker). Style is advice, so warnings print and only error-level rules, such as a misspelled product name, fail. A new product name or term goes in `styles/config/vocabularies/House/accept.txt`. The `prose` CI job runs the same script in the same image.
+`scripts/lint-prose.sh` runs [Vale](https://vale.sh) over `README.md`, `CONTRIBUTING.md` and `SECURITY.md`, from the [alrayyes/vale](https://github.com/alrayyes/vale) image, which carries the Google and proselint styles, so it needs Docker. `.github/vale/Dockerfile` is the one place the image is pinned, and Dependabot bumps it there. Style is advice, so warnings print and only error-level rules, such as a misspelled product name, fail. A new product name or term goes in `styles/config/vocabularies/House/accept.txt`. The pre-push hook and the `prose` CI job run the same script.
 
 ## CI path filtering
 

@@ -126,17 +126,13 @@ jobs:
           fail_ci_if_error: true
 
   # Style is advice, so Vale only fails the job on its error-level rules (a product name
-  # spelled wrong); warnings print. Official image, run through the same script as a local run.
+  # spelled wrong); warnings print. The same script and image pin as the pre-push hook.
   prose:
     needs: changes
     if: needs.changes.outputs.prose == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    container:
-      image: jdkato/vale:v3.24.0@sha256:f5a09410093936d4919d868120786da9789e2652ac321c66a895403eca020ae4
-      options: --entrypoint ""
     steps:
-      - run: apk add --no-cache bash git
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: scripts/lint-prose.sh
 

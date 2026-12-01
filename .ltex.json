@@ -16,7 +16,9 @@
 			"hadolint",
 			"LTeX",
 			"Cobertura",
-			"JUnit"
+			"JUnit",
+			"alrayyes",
+			"proselint"
 		]
 	},
 	"ltex.disabledRules": {
