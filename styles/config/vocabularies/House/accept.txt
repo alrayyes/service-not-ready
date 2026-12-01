@@ -30,3 +30,4 @@ lefthook
 LTeX
 JUnit
 Cobertura
+proselint

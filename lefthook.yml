@@ -43,6 +43,15 @@ pre-push:
     - name: markdown grammar
       glob: "*.md"
       run: bun run lint:md:grammar
+    # Needs Docker: Vale runs from its pinned image.
+    - name: prose style
+      glob:
+        - "*.md"
+        - ".vale.ini"
+        - "styles/**"
+        - ".github/vale/*"
+        - "scripts/vale.sh"
+      run: scripts/lint-prose.sh
     - name: typecheck
       run: bunx tsc --noEmit
     # Includes the check that pages/ matches src/.

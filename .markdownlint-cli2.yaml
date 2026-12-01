@@ -12,5 +12,3 @@ ignores:
   - node_modules/**
   - .claude/**
   - openspec/**
-  - styles/Google/**
-  - styles/proselint/**

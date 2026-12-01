@@ -40,6 +40,8 @@ test.each([
 	[".vale.ini", { prose: true }],
 	["styles/config/vocabularies/House/accept.txt", { prose: true }],
 	["scripts/lint-prose.sh", { prose: true }],
+	["scripts/vale.sh", { prose: true }],
+	[".github/vale/Dockerfile", { prose: true }],
 	["ci/changed-groups.ts", { lint: true }],
 	["lighthouserc.json", { lint: true, lighthouse: true }],
 	["codecov.yml", { lint: true, yaml: true }],

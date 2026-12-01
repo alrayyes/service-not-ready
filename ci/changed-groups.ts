@@ -15,12 +15,13 @@ const groups = {
 		/^(pages|src)\//,
 	],
 	dockerfile: [/^Dockerfile$/, /^\.dockerignore$/, /^\.hadolint\.yaml$/],
-	// The docs Vale reads (scripts/lint-prose.sh), its config and its vocabulary.
+	// The docs Vale reads (scripts/lint-prose.sh), its config, vocabulary and image pin.
 	prose: [
 		/^(README|CONTRIBUTING|SECURITY)\.md$/,
 		/^\.vale\.ini$/,
 		/^styles\//,
-		/^scripts\/lint-prose\.sh$/,
+		/^scripts\/(lint-prose|vale)\.sh$/,
+		/^\.github\/vale\//,
 	],
 	// Every Markdown file the three tiers lint (not the generated changelog or tool-installed
 	// files), their configs and the scripts they run.
