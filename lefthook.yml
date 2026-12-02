@@ -59,10 +59,15 @@ pre-push:
       run: bun test ./ci
     - name: hadolint
       glob: ["Dockerfile", ".dockerignore", ".hadolint.yaml"]
+      run: ./scripts/hook-tool.sh hadolint hadolint Dockerfile
+    - name: hook tool wrapper
+      glob:
+        - "scripts/hook-tool.sh"
+        - "scripts/test-hook-tool.sh"
+        - ".github/shellcheck/*"
       run: >-
-        docker run --rm -v "$PWD:/work" -w /work --entrypoint ""
-        hadolint/hadolint:v2.14.0-alpine@sha256:7aba693c1442eb31c0b015c129697cb3b6cb7da589d85c7562f9deb435a6657c
-        hadolint Dockerfile
+        ./scripts/test-hook-tool.sh &&
+        ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
     - name: docker build
       glob: ["Dockerfile", "Caddyfile", ".dockerignore", "pages/*", "src/*"]
       run: docker build --quiet --tag service-not-ready:test .

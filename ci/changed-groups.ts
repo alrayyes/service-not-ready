@@ -13,8 +13,17 @@ const groups = {
 		/^codecov\.yml$/,
 		/^lefthook\.yml$/,
 		/^(pages|src)\//,
+		// The wrapper that runs the hooks' images, its test, and the ShellCheck image that lints both.
+		/^scripts\/(test-)?hook-tool\.sh$/,
+		/^\.github\/shellcheck\//,
 	],
-	dockerfile: [/^Dockerfile$/, /^\.dockerignore$/, /^\.hadolint\.yaml$/],
+	dockerfile: [
+		/^Dockerfile$/,
+		/^\.dockerignore$/,
+		/^\.hadolint\.yaml$/,
+		/^scripts\/hook-tool\.sh$/,
+		/^\.github\/hadolint\//,
+	],
 	// The docs Vale reads (scripts/lint-prose.sh), its config, vocabulary and image pin.
 	prose: [
 		/^(README|CONTRIBUTING|SECURITY)\.md$/,
@@ -29,6 +38,7 @@ const groups = {
 		/^(?!CHANGELOG\.md$|\.claude\/|openspec\/).*\.md$/,
 		/^\.(prettierrc|prettierignore|markdownlint-cli2\.yaml|ltex\.json)$/,
 		/^scripts\/lint-grammar\.sh$/,
+		/^\.github\/ltex\//,
 		/^(package\.json|bun\.lock)$/,
 	],
 	// Every YAML file Prettier checks, and its config.

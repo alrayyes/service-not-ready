@@ -82,6 +82,8 @@ jobs:
           bun-version: 1.3.14
       - run: bun install --frozen-lockfile
       - run: bun run lint
+      # The wrapper the hooks run their images through, and the shellcheck image that lints it.
+      - run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
       - run: bun run typecheck
       - run: bun run sort
       # Unit-test coverage, for visibility and not as a target. It covers only ./ci: the
@@ -224,12 +226,10 @@ jobs:
     if: needs.changes.outputs.dockerfile == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    container:
-      image: hadolint/hadolint:v2.14.0-alpine@sha256:7aba693c1442eb31c0b015c129697cb3b6cb7da589d85c7562f9deb435a6657c
-      options: --entrypoint ""
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: hadolint Dockerfile
+      # The image .github/hadolint pins, as the pre-push hook runs it.
+      - run: ./scripts/hook-tool.sh hadolint hadolint Dockerfile
 
   commits:
     if: github.event_name == 'pull_request'

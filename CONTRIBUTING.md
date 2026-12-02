@@ -5,7 +5,7 @@ The [README](README.md) is for whoever runs the image. This file is for whoever 
 ## Getting set up
 
 - [bun](https://bun.sh) 1.3.14, for the test tooling. `package.json`, CI and the lockfile pin it, and it stays below 1.4 until Dependabot can read the newer lockfile format (`rules/javascript.md`; `bun test ./ci` checks they agree).
-- Docker, running. The tests build the image and start containers.
+- Docker, running. The tests build the image and start containers, and `scripts/hook-tool.sh` runs `hadolint` and `shellcheck`, in hooks and CI, from the images `.github/hadolint` and `.github/shellcheck` pin.
 
 ```sh
 bun install
@@ -19,7 +19,7 @@ bun run test      # build the image, run it hardened, check headers, hardening a
 bun run lint      # biome check .
 bun run format    # biome check --write .
 
-docker run --rm -i hadolint/hadolint < Dockerfile
+./scripts/hook-tool.sh hadolint hadolint Dockerfile
 ```
 
 ## Git hooks
@@ -52,7 +52,7 @@ Three checks run as separate CI jobs, so a red run says which. They run in `left
 
 - **Layout: Prettier** (`bun run lint:md:format`, `bun run format:md` to fix). It's here for Markdown only, with `proseWrap: preserve` so it never moves a line break. Tables are why: it pads every cell and lines up the pipes.
 - **Structure: markdownlint-cli2** (`bun run lint:md:structure`), on top of its bundled Prettier style. `line-length` is re-enabled under its alias, not `MD013`, with a generous limit because paragraphs are one line each. A test (`ci/markdown.test.ts`) proves the limit still fails on a long line.
-- **Grammar: LTeX** (`bun run lint:md:grammar`) from the `ghcr.io/alrayyes/ltex-cli-plus` image, so it needs Docker. It exits 3 on a finding, and the CI job runs a canary (`an university`) to prove that. A term LTeX doesn't know goes in `.ltex.json`'s dictionary, and the same term goes in Vale's `accept.txt`: neither reads the other. Passive voice is off here because Vale covers it, and so is the capital-letter rule, which fires on the repository name in the title.
+- **Grammar: LTeX** (`bun run lint:md:grammar`) from the `ghcr.io/alrayyes/ltex-cli-plus` image, so it needs Docker. `.github/ltex/Dockerfile` is the one place that image is pinned, by tag and digest, and Dependabot bumps it there. It exits 3 on a finding, and the CI job runs a canary (`an university`) to prove that. A term LTeX doesn't know goes in `.ltex.json`'s dictionary, and the same term goes in Vale's `accept.txt`: neither reads the other. Passive voice is off here because Vale covers it, and so is the capital-letter rule, which fires on the repository name in the title.
 
 Prettier formats YAML the same way (`bun run lint:yaml:format`, `bun run format:yaml` to fix), in its own `yaml-format` job that runs when a YAML file changes.
 

@@ -54,6 +54,12 @@ test.each([
 	[".markdownlint-cli2.yaml", { markdown: true, yaml: true }],
 	[".ltex.json", { lint: true, markdown: true }],
 	["scripts/lint-grammar.sh", { markdown: true }],
+	// The images the hooks and CI run, pinned in stub Dockerfiles.
+	[".github/hadolint/Dockerfile", { dockerfile: true }],
+	[".github/ltex/Dockerfile", { markdown: true }],
+	[".github/shellcheck/Dockerfile", { lint: true }],
+	["scripts/hook-tool.sh", { lint: true, dockerfile: true }],
+	["scripts/test-hook-tool.sh", { lint: true }],
 ])("%s runs only the checks it covers", (file, expected) => {
 	expect(changedGroups([file])).toEqual({ ...none, ...expected });
 });
