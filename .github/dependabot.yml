@@ -44,6 +44,30 @@ updates:
 
   # The stub Dockerfile that pins Vale for scripts/vale.sh. ci: because it
   # changes the pipeline, not what ships.
+  # The stub Dockerfiles that pin the images scripts/hook-tool.sh and
+  # scripts/lint-grammar.sh run, because Dependabot reads Dockerfiles and not a
+  # script. ci: because it changes the pipeline, not what ships.
+  - package-ecosystem: "docker"
+    directories:
+      - "/.github/hadolint"
+      - "/.github/shellcheck"
+      - "/.github/ltex"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Amsterdam"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      hook-tools:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      hook-tools-major:
+        patterns: ["*"]
+        update-types: ["major"]
+
   - package-ecosystem: "docker"
     directory: "/.github/vale"
     schedule:

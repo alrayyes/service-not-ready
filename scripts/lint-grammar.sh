@@ -5,8 +5,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# renovate: datasource=docker depName=ghcr.io/alrayyes/ltex-cli-plus
-LTEX_IMAGE="ghcr.io/alrayyes/ltex-cli-plus:latest@sha256:e585b21bd84494ed5edcd7fa2d7fab2d591f6dde01bf972578a380ef43a0ca0b"
+# The one place the image is pinned, by tag and digest, in a file Dependabot reads.
+LTEX_IMAGE=$(grep -oE -m 1 'ghcr\.io/alrayyes/ltex-cli-plus:[^[:space:]]+@sha256:[0-9a-f]{64}' .github/ltex/Dockerfile) || true
+if [ -z "$LTEX_IMAGE" ]; then
+  echo "no ltex-cli-plus image in .github/ltex/Dockerfile" >&2
+  exit 1
+fi
 FILES=("${@:-README.md CONTRIBUTING.md SECURITY.md}")
 read -ra FILES <<<"${FILES[*]}"
 
