@@ -7,7 +7,16 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!src/*.js", "!src/template.html", "!pages", "!**/*.md"]
+		"includes": [
+			"**",
+			"!src/*.js",
+			"!src/template.html",
+			"!pages",
+			"!CHANGELOG.md",
+			"!node_modules",
+			"!.claude",
+			"!openspec"
+		]
 	},
 	"formatter": {
 		"enabled": true,
@@ -52,5 +61,21 @@
 				"enabled": false
 			}
 		}
-	]
+	],
+	"markdown": {
+		"parser": {
+			"frontmatter": true
+		},
+		"formatter": {
+			"enabled": true
+		},
+		"linter": {
+			"enabled": false
+		}
+	},
+	"yaml": {
+		"formatter": {
+			"enabled": true
+		}
+	}
 }
