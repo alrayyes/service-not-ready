@@ -13,8 +13,7 @@ beforeAll(() => {
 });
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-const prettier = (file: string) =>
-	run("bunx", "prettier", "--config", ".prettierrc", "--check", file);
+const biome = (file: string) => run("bunx", "biome", "format", "--config-path=.", file);
 const markdownlint = (file: string) =>
 	run("bunx", "markdownlint-cli2", "--config", ".markdownlint-cli2.yaml", file);
 
@@ -29,17 +28,17 @@ function fixture(name: string, text: string) {
 	return file;
 }
 
-test("an unformatted table fails prettier --check", () => {
+test("an unformatted table fails biome format", () => {
 	const file = fixture("table.md", "# T\n\n| a | b |\n|--|--|\n| long cell here | x |\n");
-	expect(prettier(file).code).not.toBe(0);
+	expect(biome(file).code).not.toBe(0);
 });
 
-test("a formatted table passes prettier --check", () => {
+test("a formatted table passes biome format", () => {
 	const file = fixture(
 		"table-ok.md",
 		"# T\n\n| a              | b   |\n| -------------- | --- |\n| long cell here | x   |\n",
 	);
-	expect(prettier(file).code).toBe(0);
+	expect(biome(file).code).toBe(0);
 });
 
 // The alias override: `extends` merges on the literal key, so MD013 would sit beside the
@@ -57,7 +56,7 @@ test("a skipped heading level fails markdownlint", () => {
 	expect(markdownlint(file).code).not.toBe(0);
 });
 
-test("an unformatted YAML file fails prettier --check", () => {
+test("an unformatted YAML file fails biome format", () => {
 	const file = fixture("bad.yml", "a:   1\nlist:\n    - x\n");
-	expect(prettier(file).code).not.toBe(0);
+	expect(biome(file).code).not.toBe(0);
 });

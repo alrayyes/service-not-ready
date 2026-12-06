@@ -146,7 +146,7 @@ jobs:
       - run: scripts/lint-prose.sh
 
   # Markdown has three tiers, each its own job so a red run says which (rules/markdown.md):
-  # layout (Prettier), structure (markdownlint-cli2) and grammar (LTeX). Prettier runs
+  # layout (Biome), structure (markdownlint-cli2) and grammar (LTeX). Biome runs
   # first in a hook, but they're independent here.
   markdown-format:
     needs: changes
@@ -192,7 +192,7 @@ jobs:
             exit 1
           fi
 
-  # Prettier owns YAML layout the way it owns Markdown's.
+  # Biome owns YAML layout the way it owns Markdown's.
   yaml-format:
     needs: changes
     if: needs.changes.outputs.yaml == 'true'

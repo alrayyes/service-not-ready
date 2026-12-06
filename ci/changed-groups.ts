@@ -36,13 +36,13 @@ const groups = {
 	// files), their configs and the scripts they run.
 	markdown: [
 		/^(?!CHANGELOG\.md$|\.claude\/|openspec\/).*\.md$/,
-		/^\.(prettierrc|prettierignore|markdownlint-cli2\.yaml|ltex\.json)$/,
+		/^(biome\.json|\.markdownlint-cli2\.yaml|\.ltex\.json)$/,
 		/^scripts\/lint-grammar\.sh$/,
 		/^\.github\/ltex\//,
 		/^(package\.json|bun\.lock)$/,
 	],
-	// Every YAML file Prettier checks, and its config.
-	yaml: [/\.ya?ml$/, /^\.(prettierrc|prettierignore)$/],
+	// Every YAML file Biome checks, and its config.
+	yaml: [/\.ya?ml$/, /^biome\.json$/],
 	// Lighthouse audits the committed pages, so it reads them, the template they come from
 	// and its own config.
 	lighthouse: [

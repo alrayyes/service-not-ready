@@ -48,13 +48,13 @@ The `lint` job runs `bun test --coverage ./ci` and writes the table to the job s
 
 ## Markdown
 
-Three checks run as separate CI jobs, so a red run says which. They run in `lefthook` hooks too: Prettier fixes staged Markdown on commit, and all three check on push.
+Three checks run as separate CI jobs, so a red run says which. They run in `lefthook` hooks too: Biome fixes staged Markdown on commit, and all three check on push.
 
-- **Layout: Prettier** (`bun run lint:md:format`, `bun run format:md` to fix). It's here for Markdown only, with `proseWrap: preserve` so it never moves a line break. Tables are why: it pads every cell and lines up the pipes.
-- **Structure: markdownlint-cli2** (`bun run lint:md:structure`), on top of its bundled Prettier style. `line-length` is re-enabled under its alias, not `MD013`, with a generous limit because paragraphs are one line each. A test (`ci/markdown.test.ts`) proves the limit still fails on a long line.
+- **Layout: Biome** (`bun run lint:md:format`, `bun run format:md` to fix). It formats Markdown and YAML and never moves a line break. Tables are why: it pads every cell and lines up the pipes.
+- **Structure: markdownlint-cli2** (`bun run lint:md:structure`), on top of its `markdownlint/style/prettier` preset. `line-length` is re-enabled under its alias, not `MD013`, with a generous limit because paragraphs are one line each. A test (`ci/markdown.test.ts`) proves the limit still fails on a long line.
 - **Grammar: LTeX** (`bun run lint:md:grammar`) from the `ghcr.io/alrayyes/ltex-cli-plus` image, so it needs Docker. `.github/ltex/Dockerfile` is the one place that image is pinned, by tag and digest, and Dependabot bumps it there. It exits 3 on a finding, and the CI job runs a canary (`an university`) to prove that. A term LTeX doesn't know goes in `.ltex.json`'s dictionary, and the same term goes in Vale's `accept.txt`: neither reads the other. Passive voice is off here because Vale covers it, and so is the capital-letter rule, which fires on the repository name in the title.
 
-Prettier formats YAML the same way (`bun run lint:yaml:format`, `bun run format:yaml` to fix), in its own `yaml-format` job that runs when a YAML file changes.
+Biome formats YAML the same way (`bun run lint:yaml:format`, `bun run format:yaml` to fix), in its own `yaml-format` job that runs when a YAML file changes.
 
 The three read every Markdown file except `CHANGELOG.md` (generated) and the tool-installed `.claude/` and `openspec/`. They run only when Markdown or their config files change.
 

@@ -1,6 +1,6 @@
-# Structure. Prettier owns layout, so its rules come off; line-length stays on, under its
+# Structure. Biome owns layout, so its rules come off; line-length stays on, under its
 # alias (an MD013 key would lose to the inherited `line-length: false`). Paragraphs are one
-# line each (proseWrap: preserve), so the limit is generous.
+# line each (Biome keeps line breaks as written), so the limit is generous.
 extends: markdownlint/style/prettier
 
 config:

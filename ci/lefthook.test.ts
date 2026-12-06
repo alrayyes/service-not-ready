@@ -29,11 +29,11 @@ test("pre-commit lets biome and sort-package-json fix and restage a commit", () 
 	expect(sort?.stage_fixed).toBe(true);
 });
 
-test("pre-commit lets prettier fix and restage Markdown", () => {
-	const prettier = hook("pre-commit").find((j) => j.run?.includes("prettier"));
-	expect(prettier?.run).toContain("--write");
-	expect(prettier?.stage_fixed).toBe(true);
-	expect(prettier?.glob).toBe("*.{md,yml,yaml}");
+test("pre-commit lets biome fix and restage Markdown", () => {
+	const format = hook("pre-commit").find((j) => j.name === "biome-format");
+	expect(format?.run).toContain("--write");
+	expect(format?.stage_fixed).toBe(true);
+	expect(format?.glob).toBe("*.{md,yml,yaml}");
 });
 
 test("pre-push checks the three Markdown tiers without writing", () => {
