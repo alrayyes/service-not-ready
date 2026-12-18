@@ -359,6 +359,9 @@ jobs:
         with:
           name: report-lighthouse
           path: site/reports/lighthouse
+      # A pull request may have no artifacts to download (see above).
+      - if: ${{ hashFiles('site/reports/tests/*.xml') != '' }}
+        run: python3 scripts/tests-index.py site/reports/tests
       - run: mkdir -p site/reports && bun scripts/reports-index.ts site/reports
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
