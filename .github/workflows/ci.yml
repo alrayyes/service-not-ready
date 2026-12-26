@@ -129,7 +129,7 @@ jobs:
           retention-days: 7
       # Dependabot's runs don't get repository secrets, so an upload there would fail the job
       # on every bump.
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         if: github.actor != 'dependabot[bot]'
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -436,7 +436,7 @@ jobs:
     steps:
       # Called directly: Wandalen/wretry.action reports success without running the action
       # under Node 24, which silently stops releases.
-      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         id: release
         with:
           token: ${{ secrets.RELEASE_TOKEN }}
