@@ -12,6 +12,8 @@ const groups = {
 		/^README\.md$/,
 		/^codecov\.yml$/,
 		/^lefthook\.yml$/,
+		// The title workflow, which the same suite reads.
+		/^\.github\/workflows\/semantic-pr\.yml$/,
 		/^(pages|src)\//,
 		// The wrapper that runs the hooks' images, its test, and the ShellCheck image that lints both.
 		/^scripts\/(test-)?hook-tool\.sh$/,
