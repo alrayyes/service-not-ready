@@ -83,3 +83,7 @@ test("a mixed change runs the union", () => {
 		markdown: true,
 	});
 });
+
+test("editing the title workflow runs the job that tests it", () => {
+	expect(changedGroups([".github/workflows/semantic-pr.yml"]).lint).toBe(true);
+});
