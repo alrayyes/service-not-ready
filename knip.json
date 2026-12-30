@@ -1,0 +1,9 @@
+{
+	"$schema": "./node_modules/knip/schema.json",
+	"entry": [
+		"scripts/{build-pages,lighthouse-names,reports-index,screenshot}.ts!",
+		"src/{poll,countdown,reload}.js!"
+	],
+	"includeEntryExports": true,
+	"project": ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}!", "!ci/**!", "!test/**!"]
+}

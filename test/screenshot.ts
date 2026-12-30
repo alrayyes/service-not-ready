@@ -2,9 +2,9 @@ import { join } from "node:path";
 import { chromium } from "@playwright/test";
 
 // Every page the image serves at /<name>.html, in the order the README shows them.
-export const NAMES = ["401", "403", "404", "429", "500", "502", "503", "504", "error"];
+const NAMES = ["401", "403", "404", "429", "500", "502", "503", "504", "error"];
 
-export const shotName = (name: string) => `screenshot-${name}.png`;
+const shotName = (name: string) => `screenshot-${name}.png`;
 
 // The README and every release use these shots, so they are taken the same way each time:
 // fixed size, dark scheme, reduced motion so the neon animation can't change the pixels.
