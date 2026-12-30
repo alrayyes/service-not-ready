@@ -54,6 +54,8 @@ pre-push:
       run: scripts/lint-prose.sh
     - name: typecheck
       run: bunx tsc --noEmit
+    - name: knip
+      run: bun run knip
     # Includes the check that pages/ matches src/.
     - name: ci tests
       run: bun test ./ci
