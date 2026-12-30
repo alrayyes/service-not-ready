@@ -18,6 +18,7 @@ bunx playwright install chromium
 bun run test      # build the image, run it hardened, check headers, hardening and the page
 bun run lint      # biome check .
 bun run knip      # unused files, exports and dependencies (CI fails on them)
+bun run knip:production  # what only tests reach, report-only
 bun run format    # biome check --write .
 
 ./scripts/hook-tool.sh hadolint hadolint Dockerfile
