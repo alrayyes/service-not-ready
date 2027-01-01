@@ -2,13 +2,17 @@
 # This fills the gap without merging anything itself - it asks GitHub to auto-merge
 # once the checks this same PR already waits for (the ci workflow, on the same
 # pull_request event) all pass, the same way any other PR here would be merged by hand.
+#
+# pull_request_target, not pull_request: the merge needs RELEASE_TOKEN, because
+# GitHub starts no workflow for the push a GITHUB_TOKEN merge makes, and a run
+# Dependabot triggers on pull_request can't read Actions secrets. The job holds
+# a real credential, so it must never check out or run the pull request's code.
 name: dependabot-auto-merge
 
-on: pull_request
+on: pull_request_target
 
-permissions:
-  pull-requests: write
-  contents: write
+# Every step uses RELEASE_TOKEN, so the default token needs nothing.
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
@@ -16,7 +20,13 @@ concurrency:
 
 jobs:
   auto-merge:
-    if: github.actor == 'dependabot[bot]'
+    # The author, never the actor (whoever caused the last event), and only a
+    # branch of this repository, never a fork's. A push by anyone else doesn't
+    # arm it, but doesn't disarm it either.
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'synchronize' || github.event.sender.login == 'dependabot[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -24,5 +34,5 @@ jobs:
       - name: Enable auto-merge
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         run: gh pr merge --auto --squash "$PR_URL"
