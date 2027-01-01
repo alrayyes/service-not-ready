@@ -22,6 +22,6 @@
 		]
 	},
 	"ltex.disabledRules": {
-		"en-US": ["PASSIVE_VOICE", "UPPERCASE_SENTENCE_START"]
+		"en-US": ["PASSIVE_VOICE", "UPPERCASE_SENTENCE_START", "DATE_NEW_YEAR"]
 	}
 }
