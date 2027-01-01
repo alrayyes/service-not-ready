@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.8](https://github.com/alrayyes/service-not-ready/compare/v0.4.7...v0.4.8) (2027-01-01)
+
+
+### Bug Fixes
+
+* **ci:** merge Dependabot pull requests with RELEASE_TOKEN ([#134](https://github.com/alrayyes/service-not-ready/issues/134)) ([7fc9fd5](https://github.com/alrayyes/service-not-ready/commit/7fc9fd53e5f22dde911d089474bfc78189221be5))
+
 ## [0.4.7](https://github.com/alrayyes/service-not-ready/compare/v0.4.6...v0.4.7) (2026-12-01)
 
 
